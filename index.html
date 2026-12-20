@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live weather dashboard with current conditions and a 5-day forecast powered by the Open-Meteo API.">
+  <title>Skyline Weather — Live Forecast Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230B1D33'/%3E%3Ccircle%20cx='32'%20cy='28'%20r='12'%20fill='%23F5B700'/%3E%3Cpath%20d='M18%2044h26a8%208%200%200%200%200-16%2011%2011%200%200%200-21-3A9%209%200%200%200%2018%2044z'%20fill='%23E2EEFA'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg class="brand-mark" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="28" r="12" fill="#F5B700" />
+          <path d="M18 44h26a8 8 0 0 0 0-16 11 11 0 0 0-21-3A9 9 0 0 0 18 44z" fill="#E2EEFA" />
+        </svg>
+        <div>
+          <h1 class="site-title">Skyline Weather</h1>
+          <p class="site-subtitle">Live conditions &amp; 5-day outlook</p>
+        </div>
+      </div>
+
+      <form id="search-form" class="search-form" novalidate>
+        <div class="search-field">
+          <label for="city-input" class="search-label">City name</label>
+          <input
+            id="city-input"
+            name="city"
+            type="text"
+            class="search-input"
+            placeholder="e.g., Chennai, London, Tokyo"
+            autocomplete="off"
+          >
+        </div>
+        <button id="search-button" type="submit" class="search-button">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content" tabindex="-1">
+    <section id="recent-section" class="recent-section" aria-labelledby="recent-heading" hidden>
+      <div class="section-header">
+        <h2 id="recent-heading" class="section-title">Recent searches</h2>
+        <button id="clear-recent-button" type="button" class="clear-button">Clear recent searches</button>
+      </div>
+      <div id="recent-list" class="recent-list"></div>
+    </section>
+
+    <div id="status-region" class="status-region" role="status" aria-live="polite" aria-atomic="true">
+      <p id="status-message" class="status-message status-hint">Enter a city name above to view live weather conditions and a 5-day forecast.</p>
+    </div>
+
+    <div id="error-region" class="error-region" role="alert" aria-live="assertive" aria-atomic="true" hidden>
+      <svg class="error-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="8" x2="12" y2="12" />
+        <line x1="12" y1="16" x2="12.01" y2="16" />
+      </svg>
+      <p id="error-message" class="error-message"></p>
+    </div>
+
+    <section id="weather-results" class="weather-results" aria-labelledby="current-heading" hidden>
+      <article class="current-card">
+        <div class="current-header">
+          <div>
+            <h2 id="current-heading" class="location-name">Current weather</h2>
+            <p id="location-meta" class="location-meta"></p>
+          </div>
+          <div class="current-condition">
+            <span id="current-icon" class="weather-icon-slot" aria-hidden="true"></span>
+            <span id="current-description" class="condition-text"></span>
+          </div>
+        </div>
+
+        <dl class="current-metrics">
+          <div class="metric-box">
+            <dt class="metric-label">Current temperature</dt>
+            <dd id="current-temp" class="metric-value"></dd>
+          </div>
+          <div class="metric-box">
+            <dt class="metric-label">Wind speed</dt>
+            <dd id="current-wind" class="metric-value"></dd>
+          </div>
+        </dl>
+      </article>
+
+      <section class="forecast-section" aria-labelledby="forecast-heading">
+        <h2 id="forecast-heading" class="section-title">5-day forecast</h2>
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (no API key required).</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
